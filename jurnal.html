@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurnal — Maison Aurelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<script src="script.js"></script>
+<script>
+const feat=AR[0];
+mount({nav:'jurnal',title:['Jurnal','Journal'],render:()=>`<div class="w ph"><h1>${T('Cerita dan panduan','Stories and guides')}</h1><p class="lead">${T('Wawasan tentang material, kerajinan, dan cara menata rumah dengan indah.','Insights on materials, craft and how to style a beautiful home.')}</p></div>
+<div class="w sec"><a class="fa" href="artikel.html?id=${feat.id}"><div class="im">${art(feat.a)}</div><div><div class="mt"><span>${X(feat.tag)}</span><span>${feat.dt}</span><span>${feat.mn} ${T('menit baca','min read')}</span></div><h2>${X(feat.t)}</h2><p>${X(feat.e)}</p><span class="lk">${T('Baca artikel','Read the article')}</span></div></a><div class="aj">${AR.slice(1).map(acard).join('')}</div></div>`});
+</script>
+</body>
+</html>

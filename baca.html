@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artikel | Jurnal LOTÉRA</title>
+<meta name="description" content="Baca artikel dan panduan furnitur dari pengrajin LOTÉRA.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.lotera.co.id/baca.html">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="LOTÉRA">
+<meta property="og:site_name" content="LOTÉRA">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artikel | Jurnal LOTÉRA">
+<meta property="og:description" content="Baca artikel dan panduan furnitur dari pengrajin LOTÉRA.">
+<meta property="og:url" content="https://www.lotera.co.id/baca.html">
+<meta property="og:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artikel | Jurnal LOTÉRA">
+<meta name="twitter:description" content="Baca artikel dan panduan furnitur dari pengrajin LOTÉRA.">
+<meta name="twitter:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M24 2 46 24 24 46 2 24Z%27 fill=%27none%27 stroke=%27%23c9a96a%27 stroke-width=%273%27/%3E%3Cpath d=%27M19 15v17h12%27 fill=%27none%27 stroke=%27%23c9a96a%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"><noscript><h1>Artikel LOTÉRA</h1><nav aria-label="Navigasi"><a href="index.html">Beranda</a> <a href="produk.html">Produk</a> <a href="artikel.html">Artikel</a> <a href="tentang.html">Tentang</a> <a href="kontak.html">Kontak</a></nav></noscript></main>
+<script src="script.js"></script>
+<script>
+const a=AR.find(x=>x.id==qp.get('id'))||AR[0];
+const more=AR.filter(x=>x.id!==a.id).slice(0,3);
+mount({seo:()=>seoArticle(a),nav:'artikel',title:a.t,render:()=>`<div class="w crumb"><a href="index.html">${T('Beranda','Home')}</a> / <a href="artikel.html">${T('Artikel','Articles')}</a> / ${X(a.t)}</div>
+<div class="w ah"><div class="mt" data-r><span>${X(a.tag)}</span><span>${a.dt}</span><span>${a.mn} ${T('menit baca','min read')}</span></div><h1>${X(a.t)}</h1><p class="lead" data-r>${X(a.e)}</p></div>
+<div class="w">${(()=>{const rp2=P.find(p=>p.id=={1:1,2:11,3:9}[a.id]);const f2=rp2&&FOTO[rp2.id];return `<div class="ar2${f2?' two':''}"><div class="ar">${art(a.a)}${picA(a)}</div>${f2?`<a class="ar-p" href="detail.html?id=${rp2.id}"><img src="asset/produk/${f2}" alt="${rp2.n}" loading="lazy" decoding="async" onerror="this.closest('.ar2').classList.remove('two');this.parentElement.remove()"><span>${rp2.n}</span></a>`:''}</div>`})()}</div>
+<div class="w ag"><aside class="as" data-r><div><b>${X(a.tag)}</b>${T('Kategori','Category')}</div><div><b>${a.dt}</b>${T('Diterbitkan','Published')}</div><div><b>${a.mn} ${T('menit','min')}</b>${T('Waktu baca','Reading time')}</div></aside>
+<div class="ab">${a.ps.map(p=>`<p data-r>${X(p)}</p>`).join('')}</div>
+<blockquote class="aq" data-r>${X(a.q)}</blockquote></div>
+<section class="sec alt"><div class="w">${sh(T('Baca juga','Keep reading'),`<a class="lk" href="artikel.html">${T('Semua artikel','All articles')}</a>`)}<div class="aj">${more.map(acard).join('')}</div></div></section>`});
+</script>
+</body>
+</html>

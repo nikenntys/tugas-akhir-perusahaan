@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kategori Furnitur | LOTÉRA</title>
+<meta name="description" content="Pilih model furnitur LOTÉRA berdasarkan kategori: sofa, kursi, meja, tempat tidur, pencahayaan, dan penyimpanan.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.lotera.co.id/kategori.html">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="LOTÉRA">
+<meta property="og:site_name" content="LOTÉRA">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kategori Furnitur | LOTÉRA">
+<meta property="og:description" content="Pilih model furnitur LOTÉRA berdasarkan kategori: sofa, kursi, meja, tempat tidur, pencahayaan, dan penyimpanan.">
+<meta property="og:url" content="https://www.lotera.co.id/kategori.html">
+<meta property="og:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kategori Furnitur | LOTÉRA">
+<meta name="twitter:description" content="Pilih model furnitur LOTÉRA berdasarkan kategori: sofa, kursi, meja, tempat tidur, pencahayaan, dan penyimpanan.">
+<meta name="twitter:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M24 2 46 24 24 46 2 24Z%27 fill=%27none%27 stroke=%27%23c9a96a%27 stroke-width=%273%27/%3E%3Cpath d=%27M19 15v17h12%27 fill=%27none%27 stroke=%27%23c9a96a%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"><noscript><h1>Kategori Furnitur LOTÉRA</h1><nav aria-label="Navigasi"><a href="index.html">Beranda</a> <a href="produk.html">Produk</a> <a href="artikel.html">Artikel</a> <a href="tentang.html">Tentang</a> <a href="kontak.html">Kontak</a></nav></noscript></main>
+<script src="script.js"></script>
+<script>
+let cat=qp.get('cat'),qs='',so='0';
+if(cat!=='fav'&&!CT[cat])location.replace('produk.html');
+const fav=cat==='fav';
+const chips=()=>[...Object.keys(CT).map(k=>[k,X(CT[k]),P.filter(p=>p.c===k).length]),['fav',T('Favorit','Favorites'),wish.length]].map(([k,l,n])=>`<a href="kategori.html?cat=${k}" class="${cat===k?'on':''}">${l}<span>${n}</span></a>`).join('');
+function drawGrid(){const g=$('#gr');if(!g)return;
+let l=P.filter(p=>(fav?wish.includes(p.id):p.c===cat)&&(p.n+' '+X(CT[p.c])).toLowerCase().includes(qs.toLowerCase().trim()));
+if(so==1)l.sort((a,b)=>a.p-b.p);if(so==2)l.sort((a,b)=>b.p-a.p);if(so==3)l.sort((a,b)=>a.n.localeCompare(b.n));
+g.innerHTML=l.length?l.map(card).join(''):`<p class="emp">${fav&&!qs?T('Belum ada favorit. Ketuk ikon hati pada model untuk menyimpannya di sini.','No favorites yet. Tap the heart on a model to save it here.'):T('Tidak ada model yang cocok. Coba kata kunci lain.','No matching models. Try another keyword.')}</p>`;
+$('#cn').textContent=l.length+' '+T('model','models');motion()}
+mount({seo:()=>seoCat(cat,fav),nav:'produk',title:fav?['Favorit','Favorites']:CT[cat]||['Kategori','Category'],
+render:()=>`<div class="w crumb"><a href="index.html">${T('Beranda','Home')}</a> / <a href="produk.html">${T('Produk','Products')}</a> / ${fav?T('Favorit','Favorites'):X(CT[cat])}</div>
+<div class="w ph"><h1>${fav?T('Favorit Anda','Your favorites'):X(CT[cat])}</h1><p class="lead">${fav?T('Model yang Anda simpan.','Models you have saved.'):X(CD[cat])}</p></div>
+<div class="w fl"><div class="chips" id="ch">${chips()}</div><div class="tb"><input id="qs" type="search" aria-label="${T('Cari model','Search models')}" placeholder="${T('Cari model…','Search models…')}"><select id="so" aria-label="${T('Urutkan','Sort')}"><option value="0">${T('Urutkan: Unggulan','Sort: Featured')}</option><option value="1">${T('Harga: Terendah','Price: Low to High')}</option><option value="2">${T('Harga: Tertinggi','Price: High to Low')}</option><option value="3">${T('Nama A–Z','Name A–Z')}</option></select><div class="cn" id="cn"></div></div><div class="gr" id="gr"></div></div>`,
+after(){$('#so').value=so;drawGrid()}});
+document.addEventListener('input',e=>{if(e.target.id==='qs'){qs=e.target.value;drawGrid()}});
+document.addEventListener('change',e=>{if(e.target.id==='so'){so=e.target.value;drawGrid()}});
+document.addEventListener('wishchange',()=>{$('#ch').innerHTML=chips();if(fav)drawGrid()});
+</script>
+</body>
+</html>

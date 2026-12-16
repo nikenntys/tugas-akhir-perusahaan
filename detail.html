@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Produk | LOTÉRA</title>
+<meta name="description" content="Detail furnitur mewah buatan tangan LOTÉRA: bahan, ukuran, harga, dan garansi struktur 15 tahun.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.lotera.co.id/detail.html">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="LOTÉRA">
+<meta property="og:site_name" content="LOTÉRA">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Detail Produk | LOTÉRA">
+<meta property="og:description" content="Detail furnitur mewah buatan tangan LOTÉRA: bahan, ukuran, harga, dan garansi struktur 15 tahun.">
+<meta property="og:url" content="https://www.lotera.co.id/detail.html">
+<meta property="og:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detail Produk | LOTÉRA">
+<meta name="twitter:description" content="Detail furnitur mewah buatan tangan LOTÉRA: bahan, ukuran, harga, dan garansi struktur 15 tahun.">
+<meta name="twitter:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 48%27%3E%3Crect x=%271.5%27 y=%271.5%27 width=%2761%27 height=%2745%27 rx=%2714%27 fill=%27none%27 stroke=%27%23c9a45c%27 stroke-width=%273%27/%3E%3Cpath d=%27M26 12v24h14%27 fill=%27none%27 stroke=%27%23a8843f%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"><noscript><h1>Detail Produk LOTÉRA</h1><nav aria-label="Navigasi"><a href="index.html">Beranda</a> <a href="produk.html">Produk</a> <a href="artikel.html">Artikel</a> <a href="tentang.html">Tentang</a> <a href="kontak.html">Kontak</a></nav></noscript></main>
+<script src="script.js"></script>
+<script>
+const prod=P.find(x=>x.id==qp.get('id'));
+if(!prod)location.replace('produk.html');
+else{const rel=P.filter(x=>x.id!==prod.id).sort((a,b)=>(b.c===prod.c)-(a.c===prod.c)).slice(0,4);
+const MAT={kulit:['#7b4a2a','Lapisan terluar kulit yang utuh. Kuat, lentur, dan makin cantik seiring pemakaian.','The outermost, intact layer of the hide. Strong, supple and more beautiful with use.'],
+'bouclé':['#c9bfae','Kain berpilin lembut dan bertekstur. Hangat dipandang dan nyaman disentuh.','A soft, looped textured fabric. Warm to look at and pleasant to touch.'],
+beludru:['#4b3326','Kain tebal berbulu halus yang memberi warna kaya dan kesan mewah.','A dense, fine-piled fabric that gives rich colour and a luxurious feel.'],
+linen:['#b7b09f','Serat alami yang ringan dan bernapas, sejuk dipakai di iklim tropis.','A light, breathable natural fibre, cool in tropical weather.'],
+walnut:['#4a3225','Kayu gelap berurat dramatis. Setiap papan punya pola serat yang unik.','A dark timber with dramatic grain. Every board has its own pattern.'],
+jati:['#a0683d','Kayu kaya minyak alami, tahan lembap dan rayap. Dikeringkan dalam oven sebelum dikerjakan.','A timber rich in natural oils, resistant to moisture and termites. Kiln-dried before crafting.'],
+kuningan:['#b8964f','Logam keemasan yang awet. Dipakai untuk kaki, handle, dan aksen.','A durable golden metal used for legs, handles and accents.'],
+marmer:['#e6dfd2','Batu marmer alami dengan urat yang unik di setiap permukaan.','Natural marble with veining unique to every surface.'],
+travertine:['#d9cdb8','Batu alam berpori halus berwarna krem. Tiap permukaan sedikit berbeda.','A fine-pored cream natural stone. Every surface is slightly different.'],
+logam:['#b8964f','Rangka logam berlapis brushed gold, ringan namun kokoh.','A brushed-gold metal frame, light yet sturdy.'],
+kaca:['#cfd8d3','Kaca tiup buatan tangan, sedikit berbeda pada setiap buatan.','Hand-blown glass, slightly different in every piece.'],
+veneer:['#6b4129','Lapisan kayu tipis berurat indah yang ditempel pada inti kayu yang stabil.','A thin, beautifully figured wood layer bonded to a stable timber core.'],
+kain:['#8a7a66','Kain pilihan yang tahan luntur dan mudah dirawat.','A selected fabric that resists fading and is easy to care for.']};
+const mats=p=>{const id=p.m[0].split(',').map(x=>x.trim()),nm=X(p.m).split(',').map(x=>x.trim());
+return id.map((w,i)=>{const k=Object.keys(MAT).find(k=>w.toLowerCase().replace(/^rangka /,'').startsWith(k));if(!k)return'';const m=MAT[k];
+return `<div class="mr"><i style="background:${m[0]}"></i><div><b>${((nm[i]||w)[0]).toUpperCase()+(nm[i]||w).slice(1)}</b><p>${T(m[1],m[2])}</p></div></div>`}).join('')};
+const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+mount({seo:()=>seoProduct(prod),nav:'produk',title:[prod.n,prod.n],render:()=>`<div class="w crumb"><a href="index.html">${T('Beranda','Home')}</a> / <a href="produk.html">${T('Produk','Products')}</a> / <a href="kategori.html?cat=${prod.c}">${X(CT[prod.c])}</a> / ${prod.n}</div>
+<div class="w bk"><button class="btn sm gh" type="button" onclick="document.referrer?history.back():location.href='kategori.html?cat=${prod.c}'">← ${T('Kembali','Back')}</button></div>
+<div class="w pd"><div class="pdi"><div class="niche">${art(prod.t,prod.k)}${pic(prod)}</div></div><div class="pdt"><div class="mt"><span>${X(CT[prod.c])}</span>${prod.b?`<span class="tag">${X(BD[prod.b])}</span>`:''}</div><h1>${prod.n}</h1><span class="pr">${rp(prod.p)}</span><p class="lead">${X(prod.d)}</p>
+<h4 class="mh" style="margin-top:26px">${T('Ukuran','Size')}: <span class="cnm" id="szn">${X(SZ.m.n)}</span></h4><div class="szs">${Object.keys(SZ).map(k=>`<button type="button" data-sz="${k}" class="${k==='m'?'on':''}"><b>${X(SZ[k].n)}</b><small>${szD(prod,k)}</small><small>${rp(szP(prod,k))}</small></button>`).join('')}</div><div id="bonus">${bonusHTML(prod,'m')}</div>
+<h4 class="mh" style="margin-top:26px">${T('Warna','Colour')}: <span class="cnm" id="coln">${X(COL.cream.n)}</span></h4><div class="sw">${Object.keys(COL).map(k=>`<button data-col="${k}" class="${k==='cream'?'on':''}" style="--c:${COL[k].h}" aria-label="${X(COL[k].n)}"></button>`).join('')}</div>
+<div class="buy"><div class="q2"><button data-dq="-1" aria-label="−">−</button><span id="dqv">1</span><button data-dq="1" aria-label="+">+</button></div><button class="btn" data-ad="${prod.id}">${T('Tambah ke keranjang','Add to cart')}</button><button class="hb${wish.includes(prod.id)?' on':''}" data-w="${prod.id}" aria-label="Favorite">${HT}</button></div>
+<h4 class="mh">${T('Bahan','Materials')}</h4><div class="mats">${mats(prod)}</div><table class="spec"><tr><td>${T('Dimensi','Dimensions')}</td><td id="dimv">${prod.dim}</td></tr>${row('Finishing','Matte lacquer')}${row(T('Pengerjaan','Lead time'),T('6–8 minggu','6–8 weeks'))}${row(T('Garansi','Warranty'),T('15 tahun struktur','15 years structural'))}</table></div></div>
+<section class="sec alt rls"><div class="w">${sh(T('Model lain','Other models'),`<a class="lk" href="kategori.html?cat=${prod.c}">${T('Semua '+X(CT[prod.c]),'All '+X(CT[prod.c]))}</a>`)}<div class="gr rl">${rel.map(card).join('')}</div></div></section>`})}
+</script>
+</body>
+</html>

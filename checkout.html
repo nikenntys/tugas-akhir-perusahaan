@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | LOTÉRA</title>
+<meta name="description" content="Selesaikan pesanan furnitur LOTÉRA: isi data penerima dan bayar via transfer bank, QRIS, atau WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.lotera.co.id/checkout.html">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="LOTÉRA">
+<meta property="og:site_name" content="LOTÉRA">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Checkout | LOTÉRA">
+<meta property="og:description" content="Selesaikan pesanan furnitur LOTÉRA: isi data penerima dan bayar via transfer bank, QRIS, atau WhatsApp.">
+<meta property="og:url" content="https://www.lotera.co.id/checkout.html">
+<meta property="og:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checkout | LOTÉRA">
+<meta name="twitter:description" content="Selesaikan pesanan furnitur LOTÉRA: isi data penerima dan bayar via transfer bank, QRIS, atau WhatsApp.">
+<meta name="twitter:image" content="https://www.lotera.co.id/asset/images/herosesction.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M24 2 46 24 24 46 2 24Z%27 fill=%27none%27 stroke=%27%23c9a96a%27 stroke-width=%273%27/%3E%3Cpath d=%27M19 15v17h12%27 fill=%27none%27 stroke=%27%23c9a96a%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"><noscript><h1>Checkout LOTÉRA</h1><nav aria-label="Navigasi"><a href="index.html">Beranda</a> <a href="produk.html">Produk</a> <a href="artikel.html">Artikel</a> <a href="tentang.html">Tentang</a> <a href="kontak.html">Kontak</a></nav></noscript></main>
+<script src="script.js"></script>
+<script>
+/* ==========================================================
+   PENGATURAN TOKO — ISI DI SINI SAJA
+   Semua nomor rekening, QRIS, dan WhatsApp diatur di blok ini.
+   ========================================================== */
+const TOKO = {
+  wa: '6282230504767',                          // nomor WhatsApp admin (tanpa +, tanpa spasi)
+  batasJam: 24,                                 // batas waktu pembayaran (jam)
+  qris: 'asset/pembayaran/qris.webp',           // taruh gambar QRIS toko di sini
+  qrisNama: 'LOTÉRA Living',                    // nama merchant yang tampil di QRIS
+  bank: [                                       // tambah / hapus baris sesuai rekening toko
+    { b: 'BCA',     no: 'ISI-NOMOR-REKENING', an: 'ISI NAMA PEMILIK' },
+    { b: 'Mandiri', no: 'ISI-NOMOR-REKENING', an: 'ISI NAMA PEMILIK' },
+    { b: 'BNI',     no: 'ISI-NOMOR-REKENING', an: 'ISI NAMA PEMILIK' },
+    { b: 'BRI',     no: 'ISI-NOMOR-REKENING', an: 'ISI NAMA PEMILIK' }
+  ],
+  kirim: [                                      // pilihan pengiriman; fee = 0 berarti gratis
+    { id: 'antar',  n: ['Diantar tim LOTÉRA', 'Delivered by LOTÉRA'],  d: ['Ongkir dihitung sesuai alamat dan dikonfirmasi admin via WhatsApp.', 'Shipping is calculated by address and confirmed on WhatsApp.'], fee: null },
+    { id: 'ambil',  n: ['Ambil di showroom', 'Pick up at showroom'],    d: ['Jl. Ahmad Yani No. 88, Malang. Gratis, siap diambil setelah pembayaran.', 'Jl. Ahmad Yani No. 88, Malang. Free, ready after payment.'], fee: 0 }
+  ]
+};
+
+/* ---------- data pesanan dari keranjang ---------- */
+const lines = () => Object.keys(cart).map(k => {
+  const p = P.find(x => x.id == cid(k)), c = ccol(k), z = csz(k), pr = szP(p, z), q = cart[k];
+  return { k, p, c, z, pr, q, sub: pr * q, gr: gratis(p, z) };
+});
+const sum = () => lines().reduce((s, l) => s + l.sub, 0);
+const lineName = l => l.p.n + (l.c ? ' (' + X(COL[l.c].n) + ')' : '') + (l.z ? ' · ' + T('Ukuran ', 'Size ') + X(SZ[l.z].n) : '');
+const esc = s => String(s).replace(/[<>&"]/g, '');
+const belum = no => /^ISI/i.test(no);
+let metode = 'wa', kirim = 'antar';
+const LS = { get: () => { try { return JSON.parse(localStorage.getItem('lt_order')) } catch (e) { return null } }, set: o => { try { localStorage.setItem('lt_order', JSON.stringify(o)) } catch (e) {} } };
+
+/* ---------- potongan tampilan ---------- */
+const steps = n => `<ol class="stp">${[T('Keranjang', 'Cart'), T('Data & pembayaran', 'Details & payment'), T('Selesai', 'Done')].map((s, i) => `<li class="${i < n ? 'dn' : ''}${i === n ? ' on' : ''}"><b>${i < n ? '✓' : i + 1}</b><span>${s}</span></li>`).join('')}</ol>`;
+
+const bankHTML = () => TOKO.bank.map(b => `<div class="bk2"><div><b>${esc(b.b)}</b><span>${belum(b.no) ? `<em class="wr">${T('Nomor rekening belum diisi', 'Account number not set')}</em>` : esc(b.no)}</span><small>${T('a.n.', 'a/n')} ${esc(b.an)}</small></div>${belum(b.no) ? '' : `<button type="button" class="cp2" data-copy="${esc(b.no).replace(/\s/g, '')}">${T('Salin', 'Copy')}</button>`}</div>`).join('');
+const qrisHTML = () => `<div class="qr"><div class="qi"><img src="${TOKO.qris}" alt="QRIS ${esc(TOKO.qrisNama)}" onerror="this.parentNode.classList.add('no');this.remove()"><span>${T('Taruh gambar QRIS di', 'Put your QRIS image at')}<br><code>${TOKO.qris}</code></span></div><div class="qt"><b>${esc(TOKO.qrisNama)}</b><p>${T('Scan dengan aplikasi bank atau e-wallet apa pun: GoPay, OVO, DANA, ShopeePay, LinkAja, BCA mobile, Livin, BRImo, dan lainnya.', 'Scan with any banking or e-wallet app: GoPay, OVO, DANA, ShopeePay, LinkAja, BCA mobile, Livin, BRImo and more.')}</p></div></div>`;
+
+const payPanel = m => m === 'bank' ? `<p class="hint">${T('Transfer ke salah satu rekening di bawah. Bisa dari bank mana pun lewat transfer antarbank, atau dari e-wallet yang mendukung transfer bank.', 'Transfer to any account below. You can pay from any bank via interbank transfer.')}</p>${bankHTML()}`
+  : m === 'qris' ? qrisHTML()
+  : `<p class="hint">${T('Pesanan langsung dikirim ke WhatsApp admin kami. Admin akan mengonfirmasi stok, ongkir, dan cara pembayaran yang kamu pilih.', 'Your order is sent straight to our admin on WhatsApp, who will confirm stock, shipping and payment.')}</p>`;
+
+const sumHTML = () => {
+  const ls = lines(), s = sum(), f = TOKO.kirim.find(x => x.id === kirim);
+  return `<div class="sm cd"><h3>${T('Ringkasan pesanan', 'Order summary')}</h3><div class="sl">${ls.map(l => `<div class="si"><div class="t">${art(l.p.t, l.p.k, l.c)}${pic(l.p, l.c)}<i>${l.q}</i></div><div><b>${lineName(l)}</b>${l.gr.length ? `<small>+ ${T('Gratis', 'Free')} ${l.gr.map(x => x[0] + ' ' + x[1]).join(', ')}</small>` : ''}</div><span>${rp(l.sub)}</span></div>`).join('')}</div>
+  <div class="sr"><span>Subtotal</span><b>${rp(s)}</b></div><div class="sr"><span>${T('Pengiriman', 'Shipping')}</span><b>${f.fee === 0 ? T('Gratis', 'Free') : T('Dikonfirmasi admin', 'Confirmed by admin')}</b></div>
+  <div class="sr tt2"><span>Total</span><b class="pr">${rp(s + (f.fee || 0))}</b></div>
+  <button class="btn" type="submit" form="ckf" id="go">${metode === 'wa' ? T('Pesan via WhatsApp', 'Order via WhatsApp') : T('Buat pesanan', 'Place order')} <i class="ay">→</i></button>
+  <p class="sf">🔒 ${T('Datamu hanya dipakai untuk memproses pesanan ini.', 'Your details are used only to process this order.')}</p></div>`;
+};
+
+const formHTML = () => `${steps(1)}<form id="ckf" class="ck" novalidate>
+<div class="ck-l">
+ <section class="cd"><h3><i>1</i>${T('Data penerima', 'Recipient')}</h3><div class="fd">
+  <label>${T('Nama lengkap', 'Full name')}<input name="n" autocomplete="name" placeholder="${T('Nama penerima', 'Recipient name')}"></label>
+  <label>${T('Nomor WhatsApp', 'WhatsApp number')}<input name="h" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx"></label>
+  <label class="fw">Email <small>(${T('opsional', 'optional')})</small><input name="e" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+  <label class="fw">${T('Alamat lengkap', 'Full address')}<textarea name="a" rows="3" autocomplete="street-address" placeholder="${T('Jalan, nomor, RT/RW, kelurahan, kecamatan', 'Street, number, district')}"></textarea></label>
+  <label>${T('Kota / kabupaten', 'City')}<input name="c" autocomplete="address-level2"></label>
+  <label>${T('Kode pos', 'Postal code')}<input name="z" inputmode="numeric" autocomplete="postal-code"></label>
+  <label class="fw">${T('Catatan untuk kami', 'Note to us')} <small>(${T('opsional', 'optional')})</small><textarea name="m" rows="2" placeholder="${T('Contoh: lantai 3, ada lift barang', 'e.g. 3rd floor, service lift available')}"></textarea></label></div></section>
+ <section class="cd"><h3><i>2</i>${T('Pengiriman', 'Delivery')}</h3><div class="ops">${TOKO.kirim.map(k => `<label class="op"><input type="radio" name="k" value="${k.id}" ${k.id === kirim ? 'checked' : ''}><span><b>${X(k.n)}</b><small>${X(k.d)}</small></span></label>`).join('')}</div></section>
+ <section class="cd"><h3><i>3</i>${T('Metode pembayaran', 'Payment method')}</h3><div class="ops">
+  <label class="op"><input type="radio" name="p" value="wa" ${metode === 'wa' ? 'checked' : ''}><span><b>WhatsApp</b><small>${T('Pesan lewat admin, bayar sesuai arahan admin.', 'Order through our admin and pay as instructed.')}</small></span><em>WA</em></label>
+  <label class="op"><input type="radio" name="p" value="bank" ${metode === 'bank' ? 'checked' : ''}><span><b>${T('Transfer bank', 'Bank transfer')}</b><small>BCA · Mandiri · BNI · BRI ${T('dan transfer antarbank dari bank apa pun', 'and interbank transfer from any bank')}</small></span><em>🏦</em></label>
+  <label class="op"><input type="radio" name="p" value="qris" ${metode === 'qris' ? 'checked' : ''}><span><b>QRIS</b><small>${T('Scan dari semua m-banking dan e-wallet.', 'Scan from any mobile banking or e-wallet.')}</small></span><em>QR</em></label></div>
+  <div class="pp" id="pp">${payPanel(metode)}</div></section>
+ <div class="err" id="err" role="alert"></div>
+</div>
+<aside class="ck-r" id="sm">${sumHTML()}</aside></form>`;
+
+const emptyHTML = () => `<div class="w"><div class="cd ety"><h2>${T('Keranjangmu masih kosong', 'Your cart is empty')}</h2><p>${T('Pilih furnitur dari koleksi kami, lalu kembali ke sini untuk checkout.', 'Choose a piece from our collection, then come back to check out.')}</p><a class="btn" href="produk.html">${T('Lihat koleksi', 'View collection')} <i class="ay">→</i></a></div></div>`;
+
+const doneHTML = o => {
+  const waText = encodeURIComponent(o.wa);
+  return `${steps(3)}<div class="ck dn2"><div class="ck-l"><section class="cd ok2"><div class="ck-i">✓</div><h2>${o.pay === 'wa' ? T('Pesanan siap dikirim', 'Order ready to send') : T('Pesanan diterima', 'Order received')}</h2><p class="no">${T('Nomor pesanan', 'Order number')} <b>${o.no}</b> <button type="button" class="cp2" data-copy="${o.no}">${T('Salin', 'Copy')}</button></p>
+   ${o.pay === 'wa' ? `<p class="hint">${T('Tekan tombol di bawah. Pesananmu akan terkirim ke WhatsApp admin, lalu kami lanjutkan prosesnya di sana.', 'Press the button below. Your order goes to our admin on WhatsApp and we continue there.')}</p>` : `<div class="amt"><span>${T('Total yang dibayar', 'Amount to pay')}</span><b>${rp(o.total)}</b><small>${o.ship === 'antar' ? T('Belum termasuk ongkir (dikonfirmasi admin).', 'Excludes shipping (confirmed by admin).') : ''}</small></div><p class="hint">${T('Selesaikan pembayaran dalam', 'Please pay within')} <b>${TOKO.batasJam} ${T('jam', 'hours')}</b>. ${T('Tulis nomor pesanan di berita / catatan transfer.', 'Put the order number in the transfer note.')}</p>${payPanel(o.pay)}`}
+   <div class="bt"><a class="btn" id="wab" target="_blank" rel="noopener" href="https://wa.me/${TOKO.wa}?text=${waText}">${o.pay === 'wa' ? T('Kirim pesanan via WhatsApp', 'Send order on WhatsApp') : T('Kirim bukti bayar via WhatsApp', 'Send payment proof on WhatsApp')} <i class="ay">→</i></a><a class="btn gh" href="index.html">${T('Kembali ke beranda', 'Back to home')}</a></div>
+   ${o.pay === 'wa' ? '' : `<p class="sf">${T('Setelah transfer, kirim screenshot bukti bayar lewat tombol di atas. Admin kami memeriksa pembayaran lalu mengonfirmasi pesananmu.', 'After paying, send a screenshot with the button above. Our admin verifies the payment and confirms your order.')}</p>`}</section></div>
+   <aside class="ck-r"><div class="sm cd"><h3>${T('Pesananmu', 'Your order')}</h3><div class="sl">${o.items.map(i => `<div class="si"><div class="t"><i>${i.q}</i></div><div><b>${esc(i.n)}</b>${i.g ? `<small>+ ${T('Gratis', 'Free')} ${esc(i.g)}</small>` : ''}</div><span>${rp(i.s)}</span></div>`).join('')}</div>
+   <div class="sr"><span>Subtotal</span><b>${rp(o.sub)}</b></div><div class="sr tt2"><span>Total</span><b class="pr">${rp(o.total)}</b></div>
+   <div class="sr"><span>${T('Dikirim ke', 'Ship to')}</span><b class="rt">${esc(o.nama)}<br>${esc(o.alamat)}</b></div></div></aside></div>`;
+};
+
+const view = () => {
+  const o = LS.get(), done = location.hash === '#selesai' && o;
+  if (done) return `<div class="w ph"><h1 data-r>${T('Terima kasih', 'Thank you')}</h1><p class="lead" data-r>${T('Pesananmu sudah tercatat. Satu langkah lagi untuk menyelesaikannya.', 'Your order is recorded. One more step to finish.')}</p></div><div class="w">${doneHTML(o)}</div>`;
+  if (!Object.keys(cart).length) return `<div class="w ph"><h1 data-r>Checkout</h1></div>${emptyHTML()}`;
+  return `<div class="w ph"><h1 data-r>Checkout</h1><p class="lead" data-r>${T('Isi data pengiriman, pilih cara bayar, lalu selesaikan pesananmu.', 'Fill in delivery details, choose how to pay, then complete your order.')}</p></div><div class="w">${formHTML()}</div>`;
+};
+
+mount({ nav: '', title: ['Checkout', 'Checkout'], render: view });
+
+/* ---------- interaksi ---------- */
+const refresh = () => { const pp = $('#pp'); if (pp) { pp.innerHTML = payPanel(metode); pp.animate && pp.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }) }
+  const sm = $('#sm'); if (sm) sm.innerHTML = sumHTML() };
+document.addEventListener('change', e => {
+  if (e.target.name === 'p') { metode = e.target.value; refresh() }
+  if (e.target.name === 'k') { kirim = e.target.value; refresh() }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-copy]'); if (!b) return;
+  const v = b.dataset.copy, ok = () => { const t = b.textContent; b.textContent = '✓ ' + T('Tersalin', 'Copied'); setTimeout(() => b.textContent = t, 1400) };
+  navigator.clipboard ? navigator.clipboard.writeText(v).then(ok, ok) : ok();
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'ckf') return; e.preventDefault();
+  const f = e.target, v = n => f[n].value.trim(), err = m => { $('#err').textContent = m; $('#err').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false };
+  const hp = v('h').replace(/\D/g, '');
+  if (v('n').length < 3) return err(T('Mohon isi nama lengkap penerima.', 'Please enter the recipient name.'));
+  if (hp.length < 9 || hp.length > 15) return err(T('Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.', 'Please check the WhatsApp number.'));
+  if (v('e') && !/^\S+@\S+\.\S+$/.test(v('e'))) return err(T('Format email belum benar.', 'Email format looks wrong.'));
+  if (kirim === 'antar' && (v('a').length < 10 || v('c').length < 2)) return err(T('Mohon isi alamat lengkap dan kota untuk pengiriman.', 'Please enter your full address and city.'));
+  const ls = lines(), s = sum(), fee = TOKO.kirim.find(x => x.id === kirim), no = 'LT-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const alamat = kirim === 'ambil' ? T('Ambil di showroom Malang', 'Pick up at Malang showroom') : [v('a'), v('c'), v('z')].filter(Boolean).join(', ');
+  const payN = metode === 'bank' ? T('Transfer bank', 'Bank transfer') : metode === 'qris' ? 'QRIS' : 'WhatsApp';
+  const items = ls.map(l => ({ n: lineName(l), q: l.q, s: l.sub, g: l.gr.map(x => x[0] + ' ' + x[1]).join(', ') }));
+  const wa = [T('Halo LOTÉRA, saya ingin ' + (metode === 'wa' ? 'memesan' : 'konfirmasi pembayaran pesanan') + ':', 'Hello LOTÉRA, I would like to ' + (metode === 'wa' ? 'order' : 'confirm payment for my order') + ':'),
+    '*' + no + '*', '',
+    ...items.map(i => `- ${i.n} x${i.q} (${rp(i.s)})${i.g ? ' + ' + T('gratis ', 'free ') + i.g : ''}`), '',
+    'Subtotal: ' + rp(s), T('Pengiriman: ', 'Shipping: ') + (fee.fee === 0 ? T('Gratis (ambil di showroom)', 'Free (pickup)') : T('mohon info ongkir', 'please confirm shipping')),
+    'Total: ' + rp(s + (fee.fee || 0)), T('Pembayaran: ', 'Payment: ') + payN, '',
+    T('Nama: ', 'Name: ') + v('n'), 'WA: ' + v('h'), (v('e') ? 'Email: ' + v('e') + '\n' : '') + T('Alamat: ', 'Address: ') + alamat, v('m') ? T('Catatan: ', 'Note: ') + v('m') : '', '',
+    metode === 'wa' ? T('Mohon info cara pembayarannya. Terima kasih.', 'Please share how to pay. Thank you.') : T('Saya sudah melakukan pembayaran. Bukti bayar saya lampirkan di chat ini.', 'I have paid. Payment proof is attached in this chat.')].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+  const o = { no, items, sub: s, total: s + (fee.fee || 0), pay: metode, ship: kirim, nama: v('n'), alamat, wa, t: Date.now() };
+  LS.set(o);
+  if (metode === 'wa') window.open('https://wa.me/' + TOKO.wa + '?text=' + encodeURIComponent(wa), '_blank');
+  cart = {}; sv('ma_cart', cart); badges();
+  if (location.hash === '#selesai') { show(); scrollTo({ top: 0 }) } else location.hash = 'selesai';
+});
+addEventListener('hashchange', () => { show(); scrollTo({ top: 0 }) });
+</script>
+</body>
+</html>

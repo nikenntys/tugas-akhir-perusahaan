@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koleksi — Maison Aurelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<script src="script.js"></script>
+<script>
+let cat=qp.get('cat')||'all',qs='',so='0';
+if(cat!=='all'&&cat!=='fav'&&!CT[cat])cat='all';
+const sbar=()=>{const o=[['all',T('Semua','All'),P.length],['fav',T('Favorit','Favorites'),wish.length],...Object.keys(CT).map(k=>[k,X(CT[k]),P.filter(p=>p.c===k).length])];
+return `<h4>${T('Kategori','Categories')}</h4>`+o.map(([k,l,n])=>`<a href="koleksi.html?cat=${k}" class="${cat===k?'on':''}"><span>${l}</span><span>${n}</span></a>`).join('')};
+function drawGrid(){const g=$('#gr');if(!g)return;
+let l=P.filter(p=>(cat==='all'||(cat==='fav'?wish.includes(p.id):p.c===cat))&&(p.n+' '+X(CT[p.c])).toLowerCase().includes(qs.toLowerCase().trim()));
+if(so==1)l.sort((a,b)=>a.p-b.p);if(so==2)l.sort((a,b)=>b.p-a.p);if(so==3)l.sort((a,b)=>a.n.localeCompare(b.n));
+g.innerHTML=l.length?l.map(card).join(''):`<p class="emp">${cat==='fav'&&!qs?T('Belum ada favorit. Ketuk ikon hati pada produk untuk menyimpannya di sini.','No favorites yet. Tap the heart on a piece to save it here.'):T('Tidak ada furnitur yang cocok. Coba kata kunci lain.','No matching furniture. Try another keyword.')}</p>`;
+$('#cn').textContent=l.length+' '+T('produk','products')}
+mount({nav:'koleksi',title:['Koleksi','Collection'],
+render:()=>`<div class="w ph"><h1>${T('Semua furnitur','All furniture')}</h1><p class="lead">${T('Setiap karya dibuat oleh pengrajin senior dengan garansi seumur hidup pada struktur.','Each piece is made by senior artisans with a lifetime structural warranty.')}</p></div><div class="w kl"><aside class="sb" id="sb">${sbar()}</aside><div><div class="tb"><input id="qs" type="search" aria-label="${T('Cari furnitur','Search furniture')}" placeholder="${T('Cari furnitur…','Search furniture…')}" value="${qs}"><select id="so" aria-label="${T('Urutkan','Sort')}"><option value="0">${T('Urutkan: Unggulan','Sort: Featured')}</option><option value="1">${T('Harga: Terendah','Price: Low to High')}</option><option value="2">${T('Harga: Tertinggi','Price: High to Low')}</option><option value="3">${T('Nama A–Z','Name A–Z')}</option></select><div class="cn" id="cn"></div></div><div class="gr" id="gr"></div></div></div>`,
+after(){$('#so').value=so;drawGrid()}});
+document.addEventListener('input',e=>{if(e.target.id==='qs'){qs=e.target.value;drawGrid()}});
+document.addEventListener('change',e=>{if(e.target.id==='so'){so=e.target.value;drawGrid()}});
+document.addEventListener('wishchange',()=>{$('#sb').innerHTML=sbar();if(cat==='fav')drawGrid()});
+</script>
+</body>
+</html>
