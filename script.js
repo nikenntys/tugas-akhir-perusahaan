@@ -166,9 +166,9 @@ const FOTO = {
   26: 'nocturne detail.webp',
   27: 'elise detail.webp',
   12: 'buffet aurora.webp',
-  28: '',
-  29: '',
-  30: ''
+  28: 'bufet seraphine.webp',
+  29: 'lemari aurelia.webp',
+  30: 'bufet valencia.webp'
   
   
 
@@ -262,7 +262,7 @@ const BD = { best: ['Terlaris', 'Best seller'], new: ['Baru', 'New'], ltd: ['Edi
 const P = [
   [1, 'Sofa Velmora', 'sofa', 68500000, 'sofa', 'best', ['Velmora sofa menghadirkan perpaduan desain elegan dan kenyamanan melalui rangka kayu jati berkualitas, bantalan empuk, serta balutan kain premium.', 'The Velmora sofa blends elegant design with comfort through a quality teak frame, plush cushions and premium fabric upholstery.'], '240 × 98 × 82 cm', ['Kulit full-grain, rangka jati', 'Full-grain leather, teak frame'], 'cog'],
   [2, 'Sofa Aurevian', 'sofa', 54900000, 'sofa', '', ['Bouclé lembut berwarna beige hangat, busa high-resilience yang tetap padat bertahun-tahun.', 'Soft bouclé in warm beige, with high-resilience foam that stays firm for years.'], '220 × 95 × 80 cm', ['Bouclé, rangka jati', 'Bouclé, teak frame'], 'bou'],
-  [3, 'Serenora Chair', 'kursi', 12800000, 'chair', 'new', ['Serenora Chair menghadirkan desain modern yang elegan dengan sandaran melengkung, dudukan empuk, dan balutan kain premium. Perpaduan bentuk artistik dan material berkualitas memberikan kenyamanan sekaligus sentuhan mewah pada ruangan.', 'The Serenora Chair brings an elegant modern design with a curved backrest, a plush seat and premium fabric upholstery. The blend of artistic form and quality materials offers comfort and a touch of luxury to the room.'], '52 × 58 × 90 cm', ['Walnut, kulit', 'Walnut, leather'], 'cog'],
+  [3, 'Elvanna Chair', 'kursi', 12800000, 'chair', 'new', ['Serenora Chair menghadirkan desain modern yang elegan dengan sandaran melengkung, dudukan empuk, dan balutan kain premium. Perpaduan bentuk artistik dan material berkualitas memberikan kenyamanan sekaligus sentuhan mewah pada ruangan.', 'The Serenora Chair brings an elegant modern design with a curved backrest, a plush seat and premium fabric upholstery. The blend of artistic form and quality materials offers comfort and a touch of luxury to the room.'], '52 × 58 × 90 cm', ['Walnut, kulit', 'Walnut, leather'], 'cog'],
   [4, 'Armchair Driana', 'kursi', 21400000, 'arm', '', ['Armchair lounge berlapis beludru cokelat tua, ideal untuk sudut baca.', 'Lounge armchair in dark brown velvet, ideal for a reading corner.'], '78 × 82 × 85 cm', ['Beludru, rangka jati', 'Velvet, teak frame'], 'mocha'],
   [5, 'Meja Kopi Adora', 'meja', 46000000, 'coffee', 'best', ['Meja kopi bulat dengan permukaan marmer dan rangka kuningan champagne, jadi pusat perhatian di ruang tamu.', 'Round coffee table with a marble top and champagne brass frame, a centerpiece for the living room.'], 'Ø 100 × 42 cm', ['Marmer, kuningan', 'Marble, brass'], 'wal'],
   [6, 'Meja Kopi Dianela', 'meja', 15900000, 'coffee', '', ['Meja kopi marmer travertine dengan rangka logam brushed gold.', 'Travertine marble coffee table with a brushed gold metal frame.'], 'Ø 90 × 38 cm', ['Travertine, logam', 'Travertine, metal'], 'trav'],
@@ -271,7 +271,7 @@ const P = [
   [9, 'Lampu Velluxia', 'lampu', 6800000, 'lamp', 'new', ['Lampu lantai dengan kap linen dan tiang kuningan berlapis emas.', 'Floor lamp with a linen shade and gold-plated brass stem.'], 'Ø 45 × 165 cm', ['Kuningan, linen', 'Brass, linen'], 'lin'],
   [10, 'Lampu Meja Aurora', 'lampu', 3400000, 'tlamp', '', ['Lampu meja kaca tiup dengan base kayu walnut.', 'Blown-glass table lamp with a walnut base.'], 'Ø 28 × 52 cm', ['Kaca tiup, walnut', 'Blown glass, walnut'], 'wal'],
   [11, 'Kabinet Valmora', 'simpan', 58000000, 'cab', '', ['Kabinet display dua pintu dengan veneer burl dan engsel tersembunyi.', 'Two-door display cabinet with burl veneer and concealed hinges.'], '120 × 45 × 180 cm', ['Veneer burl, jati', 'Burl veneer, teak'], 'burl'],
-  [12, 'Buffet Meridian', 'simpan', 44800000, 'buf', 'best', ['Buffet panjang dengan pintu soft-close dan handle champagne gold.', 'Long buffet with soft-close doors and champagne gold handles.'], '200 × 48 × 78 cm', ['Walnut, kuningan', 'Walnut, brass'], 'wal'],
+  [12, 'Kabinet Aurora', 'simpan', 44800000, 'buf', 'best', ['Buffet panjang dengan pintu soft-close dan handle champagne gold.', 'Long buffet with soft-close doors and champagne gold handles.'], '200 × 48 × 78 cm', ['Walnut, kuningan', 'Walnut, brass'], 'wal'],
   [13, 'Sofa Serenova', 'sofa', 61500000, 'sofa', 'new', ['Sofa tiga dudukan beludru cokelat tua dengan bantalan dalam yang empuk dan jahitan rapi.', 'Three-seater sofa in dark brown velvet with deep, plush cushions and neat stitching.'], '235 × 100 × 80 cm', ['Beludru, rangka jati', 'Velvet, teak frame'], 'mocha'],
   [14, 'Sofa Maravelle', 'sofa', 49800000, 'sofa', '', ['Sofa beludru champagne bersiluet ramping, cocok untuk ruang tamu yang tidak terlalu luas.', 'Champagne velvet sofa with a slim silhouette, suited to a compact living room.'], '210 × 92 × 78 cm', ['Beludru, rangka jati', 'Velvet, teak frame'], 'sand'],
   [15, 'Sofa Valencia', 'sofa', 57200000, 'sofa', 'best', ['Sofa linen natural yang ringan dan lega, dengan sarung yang bisa dilepas untuk dicuci.', 'Natural linen sofa that feels light and generous, with removable covers for washing.'], '250 × 98 × 82 cm', ['Linen, rangka jati', 'Linen, teak frame'], 'lin'],
@@ -287,7 +287,7 @@ const P = [
   [25, 'Lampu Lantai Vesta', 'lampu', 7900000, 'lamp', '', ['Lampu lantai kap linen krem dengan tiang kuningan tinggi untuk sudut baca.', 'Floor lamp with a cream linen shade and tall brass stem for a reading corner.'], 'Ø 50 × 170 cm', ['Kuningan, linen', 'Brass, linen'], 'sand'],
   [26, 'Lampu Meja Nocturne', 'lampu', 3900000, 'tlamp', 'new', ['Lampu meja kap cokelat tua yang memberi cahaya hangat dan redup di malam hari.', 'Table lamp with a dark brown shade that gives a warm, dim glow at night.'], 'Ø 30 × 55 cm', ['Kuningan, kain', 'Brass, fabric'], 'mocha'],
   [27, 'Lampu Meja Elise', 'lampu', 3100000, 'tlamp', '', ['Lampu meja travertine kecil, ideal untuk meja samping tempat tidur.', 'Small travertine table lamp, ideal for a bedside table.'], 'Ø 24 × 46 cm', ['Travertine, linen', 'Travertine, linen'], 'trav'],
-  [28, 'Kabinet Aldwych', 'simpan', 49500000, 'cab', '', ['Kabinet walnut dua pintu dengan rak kaca dalam, cocok untuk koleksi dan porselen.', 'Two-door walnut cabinet with inner glass shelves, made for collections and porcelain.'], '110 × 42 × 175 cm', ['Walnut, kaca', 'Walnut, glass'], 'wal'],
+  [28, 'Bufet Seraphine', 'simpan', 49500000, 'cab', '', ['Kabinet walnut dua pintu dengan rak kaca dalam, cocok untuk koleksi dan porselen.', 'Two-door walnut cabinet with inner glass shelves, made for collections and porcelain.'], '110 × 42 × 175 cm', ['Walnut, kaca', 'Walnut, glass'], 'wal'],
   [29, 'Kabinet Montrose', 'simpan', 53800000, 'cab', 'new', ['Kabinet cokelat gelap dengan veneer berurat dan handle kuningan.', 'Dark brown cabinet with figured veneer and brass handles.'], '115 × 45 × 178 cm', ['Veneer, jati', 'Veneer, teak'], 'mocha'],
   [30, 'Buffet Cavalier', 'simpan', 47600000, 'buf', '', ['Buffet empat pintu veneer burl dengan laci dalam yang luas untuk perlengkapan makan.', 'Four-door burl-veneer buffet with generous inner drawers for tableware.'], '210 × 48 × 80 cm', ['Veneer burl, jati', 'Burl veneer, teak'], 'burl']
 ].map(a => ({ id: a[0], n: a[1], c: a[2], p: +a[3], t: a[4], b: a[5], d: a[6], dim: a[7], m: a[8], k: a[9] }));
