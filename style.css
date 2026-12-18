@@ -1376,3 +1376,29 @@ footer a:hover { transform: translateX(4px); }
 /* Foto semua produk (kartu di Produk, Kategori, Model lain): 800 x 920 px */
 .card .niche { width: 100%; max-width: 800px; aspect-ratio: 800 / 920; }
 .card .niche .pimg { object-fit: cover; object-position: center; }
+
+/* ==========================================================
+   PRODUK UNGGULAN v10 — dirapikan
+   Kolom kanan: foto di kiri, teks di kanan, sejajar dari atas.
+   Deskripsi dibatasi 3 baris, tombol berdampingan, tinggi tiap
+   baris seragam, jadi kolom kiri tidak terlalu meregang.
+   ========================================================== */
+.fr { grid-template-columns: clamp(150px, 34%, 250px) minmax(0, 1fr); align-items: start; gap: clamp(24px, 2.8vw, 44px); padding-block: 30px; }
+.fr:first-child { padding-top: 0; }
+.fr .niche { aspect-ratio: 4 / 4.6; }
+.fr .inf { display: flex; flex-direction: column; align-items: flex-start; }
+.fr .fno { font-size: 2rem; margin-bottom: 10px; }
+.fr h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.fr p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 44ch; margin: 0 0 14px; }
+.fr .rw { margin: 0 0 12px; }
+.fr .cr { justify-content: flex-start; gap: 10px; margin-top: 0; }
+.fl2 { align-content: space-between; }
+@media (max-width: 1180px) {
+  .fx { grid-template-columns: 1fr; gap: 48px; }
+  .fx-m .nw { min-height: 0; flex: none; }
+  .fx-m .nw .niche { flex: none; aspect-ratio: 16 / 10; max-width: none; }
+  .fx-m .niche svg { top: auto; bottom: 12%; margin-top: 0; }
+  .fr { grid-template-columns: clamp(150px, 26%, 240px) minmax(0, 1fr); }
+}
+@media (max-width: 960px) { .fr { grid-template-columns: clamp(130px, 34%, 220px) minmax(0, 1fr); } }
+@media (max-width: 560px) { .fr { grid-template-columns: 1fr; } .fr .niche { aspect-ratio: 4 / 3.4; } .fr:first-child { padding-top: 6px; } }
